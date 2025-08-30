@@ -3,7 +3,21 @@
 <head> <!--Almacena los metadatos del documento-->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="author" content="UDD Devs">
+    <meta name="desciption" content="Página de ejemplo para introducirnos en la estructura HTML para estudiantes del bootcamp UDD"> <!--extensión 120 a 160 caracter-->
+    <meta name="robots" content="index, follow">
+    <meta name="keywords" content="HTML, CSS, Javascript, web, developer, desarrollo, fullstack, UDD">
+
+    <!--Open Graph-->
+    <meta property="og:title" content="Mi primer sitio web">
+    <meta property="og:description" content="Aprendiendo a crear nuestra primera página web">
+    <meta property="og:image" content="./assets/img/leon.jpg">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="www.misitio.com">
+
+    <title>Primera página Bootcamp UDD</title>
+    
+    <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body> <!--Almacenar todo lo que se va a renderizar en pantalla-->
 
@@ -45,34 +59,118 @@
 
             <p>Conoce a nuestro equipo</p>
             <article> <!--Sección más especifica dentro de un conjunto mayor-->
-                <img src="./assets/img/leon.jpg" alt="Foto Leon">
+                <img 
+                    src="./assets/img/leon.jpg" 
+                    alt="Foto Leon" 
+                    width="250" 
+                    height="250" 
+                    title="León mirando el infinito"
+                    loading="lazy"  
+                > <!--loading -> valor lazy carga más tarde optimiza y prioriza memoria, eager carga de forma inmediata-->
                 <h3>Pablo Reydet</h3>
                 <p>Lider en desarrollo Frontend</p>
             </article>
     
             <article> <!--Sección más especifica dentro de un conjunto mayor-->
+                <img 
+                    src="./assets/img/images.jpeg" 
+                    alt="Foto Pingüino" 
+                    width="250" 
+                    height="250" 
+                    title="Pingüino Helao Juan"
+                    loading="lazy"  
+                >
                 <h3>Javiera Sepulveda</h3>
                 <p>Lider en desarrollo Backend</p>
             </article>
     
             <article> <!--Sección más especifica dentro de un conjunto mayor-->
+                <img 
+                    src="./assets/img/Oso.jpg" 
+                    alt="Foto Oso" 
+                    width="250" 
+                    height="250" 
+                    title="Oso en vegetación"
+                    loading="lazy"  
+                >
                 <h3>Camilo Hache</h3>
                 <p>Administrador de Bases de Datos</p>
             </article>
         </section>
     
         <section> <!--Sección especifica dentro de la página-->
-            <article> <!--Sección más especifica dentro de un conjunto mayor-->
-    
-            </article>
-    
-            <article> <!--Sección más especifica dentro de un conjunto mayor-->
-    
-            </article>
-    
-            <article> <!--Sección más especifica dentro de un conjunto mayor-->
-    
-            </article>
+            <form>
+                <div>
+                    <label for="email">Correo</label>
+                    <input type="email" name="email" placeholder="example@correo.com">
+                </div>
+                
+                <div>
+                    <label for="texto">texto</label>
+                    <input type="text" name="texto" placeholder="Escribe tu texto aqui 🫎">
+                </div>
+
+                <div>
+                    <label for="password">Password</label>
+                    <input type="password" name="password" placeholder="Escribe tu contraseña">
+                </div>
+
+                <div>
+                    <label for="numero">Numeros</label>
+                    <input type="number" name="numero" min="10" max="100" step="5">
+                </div>
+
+                <div>
+                    <label for="fecha">fecha</label>
+                    <input type="date" name="fecha">
+                </div>
+
+                <div>
+                    <label for="checkbox">Caja de check</label>
+                    <input type="checkbox" name="checkbox">
+                </div>
+
+                <div>
+                    <label for="radio">Caja de radio</label>
+                    <input type="radio" name="radio">
+                </div>
+
+                <div>
+                    <label for="range">Rangos</label>
+                    <div>
+                        <span>5 </span><input type="range" name="range" min="5" max="50" oninput="mostrarValor(this.value)"><span> 50</span>
+                        <p id="range"></p>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="color">Colores</label>
+                    <input type="color" name="color">
+                </div>
+                
+                <div>
+                    <label for="files">Archivos</label>
+                    <input type="file" name="files" placeholder="Busca tu archivo">
+                </div>
+
+                <div>
+                    <label for="search">Busquedas</label>
+                    <input type="search" name="search"> <!--Sirve para optimización, Usarlo mejor con un framework-->
+                </div>
+
+                <div>
+                    <label for="telefono">telefono</label>
+                    <input type="tel" name="telefono" placeholder="IOngresa un número">
+                </div>
+
+                <div>
+                    <label for="url">URL</label>
+                    <input type="url" name="url">
+                </div>
+
+
+                <button type="submit">Enviar</button>
+            </form>
         </section>
     
         <section> <!--Sección especifica dentro de la página-->
@@ -128,7 +226,11 @@
             voluptas illo. Distinctio, repellat. Praesentium, incidunt.
         </p>
     </div>
-    
+  <script>
+    const mostrarValor = (valor) => {
+        document.getElementById('range').textContent = valor
+    }
+  </script>  
 </body>
 
 </html>
